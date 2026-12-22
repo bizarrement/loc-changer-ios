@@ -1,0 +1,50 @@
+name: Passerelle web
+
+# Teste la vérification des licences de la page, assemble le site (page + copies des fichiers signés +
+# source SideStore) et le publie sur GitHub Pages quand la variable de dépôt LC_PAGES vaut 1.
+on:
+  push:
+    branches: [main]
+    paths: ["web/**", ".github/workflows/web.yml", "Resources/Assets.xcassets/**"]
+  # Après une publication, publier_ios.py relance ce workflow sur main (Pages n'accepte que main).
+  schedule:
+    - cron: "17 */3 * * *"   # copie à jour du registre des licences
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
+        with:
+          persist-credentials: false
+      - name: Site
+        run: |
+          node --version
+          python3 web/build_site.py
+      - name: Tests (vérification des licences et de la fiche de version)
+        run: node --test web/tests/licence.test.mjs
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: web/_site
+
+  deploy:
+    needs: build
+    if: vars.LC_PAGES == '1' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

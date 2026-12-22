@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0B">
+  <title>Tuto LOC CHANGER iPhone — installation, appairage, Wi-Fi et 4G/5G</title>
+  <meta name="description" content="Guide illustré pas à pas : installer LOC CHANGER sur iPhone, l'appairer sans PC, se téléporter en Wi-Fi et en 4G/5G.">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .t-wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 24px 18px 80px; }
+    .t-hero h1 { font-size: clamp(28px, 6vw, 44px); line-height: 1.1; margin: 18px 0 8px; letter-spacing: -.02em; }
+    .t-hero p { color: var(--t2); margin: 0 0 18px; max-width: 640px; }
+    .t-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+    .t-toc a { text-decoration: none; color: var(--t1); background: var(--s2); border: 1px solid var(--border2); padding: 8px 12px; border-radius: 99px; font-size: 14px; }
+    .t-part { margin: 44px 0 0; }
+    .t-part > h2 { display: flex; align-items: center; gap: 12px; font-size: 24px; margin: 0 0 6px; }
+    .t-part > h2 .n { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--accent); font-size: 16px; }
+    .t-part > p.lead { color: var(--t2); margin: 0 0 18px; }
+    .t-step { display: grid; grid-template-columns: 1fr 260px; gap: 22px; align-items: center; background: var(--s1); border: 1px solid var(--border); border-radius: var(--r); padding: 18px; margin: 14px 0; }
+    .t-step h3 { margin: 0 0 6px; font-size: 18px; }
+    .t-step h3 .k { color: var(--accentText); margin-right: 6px; }
+    .t-step p, .t-step li { color: var(--t2); margin: 6px 0; }
+    .t-step ol { padding-left: 20px; margin: 6px 0; }
+    .t-note { border-left: 3px solid var(--warn); background: rgba(242,181,82,.08); padding: 10px 12px; border-radius: 8px; color: var(--t1); font-size: 14px; margin-top: 10px; }
+    .t-ok { border-left-color: var(--ok); background: rgba(79,209,139,.08); }
+    @media (max-width: 720px) { .t-step { grid-template-columns: 1fr; } .phone { margin: 0 auto; } }
+
+    /* iPhone dessiné */
+    .phone { width: 240px; aspect-ratio: 9 / 18.5; border-radius: 38px; background: #000; padding: 10px; box-shadow: 0 0 0 2px #2a2a30, 0 20px 50px rgba(0,0,0,.5); position: relative; }
+    .phone::before { content: ""; position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 74px; height: 22px; background: #000; border-radius: 14px; z-index: 3; }
+    .scr { height: 100%; border-radius: 29px; overflow: hidden; background: #000; color: #fff; font-size: 11px; display: flex; flex-direction: column; position: relative; }
+    .sb { display: flex; justify-content: space-between; padding: 13px 20px 4px; font-weight: 600; font-size: 11px; }
+    .nav { padding: 18px 12px 6px; font-weight: 700; font-size: 17px; }
+    .nav small { display: block; color: #0a84ff; font-weight: 500; font-size: 11px; margin-bottom: 4px; }
+    .grp { margin: 6px 10px; background: #1c1c1e; border-radius: 10px; overflow: hidden; }
+    .row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-bottom: 1px solid #2c2c2e; }
+    .row:last-child { border-bottom: 0; }
+    .ic { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; font-size: 10px; flex: none; }
+    .row .v { margin-left: auto; color: #8e8e93; }
+    .row .chev::after { content: "›"; margin-left: 6px; color: #636366; }
+    .hl { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; background: rgba(229,56,59,.18); position: relative; }
+    .tap::after { content: ""; position: absolute; right: 18px; top: 50%; width: 22px; height: 22px; margin-top: -11px; border-radius: 50%; background: rgba(255,255,255,.5); box-shadow: 0 0 0 6px rgba(255,255,255,.18); animation: tap 1.6s ease-in-out infinite; }
+    @keyframes tap { 0%,100% { transform: scale(.8); opacity: .6; } 50% { transform: scale(1); opacity: 1; } }
+    .sw { margin-left: auto; width: 30px; height: 18px; border-radius: 99px; background: #34c759; position: relative; }
+    .sw::after { content: ""; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; }
+    .sw.off { background: #3a3a3c; } .sw.off::after { right: auto; left: 2px; }
+    /* écrans de l'app (thème LOC CHANGER) */
+    .app { background: var(--bg); }
+    .card { margin: 6px 10px; padding: 9px; background: var(--s1); border: 1px solid var(--border2); border-radius: 12px; }
+    .card b { font-size: 12px; }
+    .card p { color: var(--t2); margin: 4px 0 0; font-size: 10px; }
+    .btn { margin-top: 7px; padding: 7px; border-radius: 9px; text-align: center; font-weight: 650; background: var(--s3); border: 1px solid var(--border2); }
+    .btn.red { background: var(--accent); border-color: transparent; }
+    .pin { font: 700 26px/1 ui-monospace, Menlo, monospace; text-align: center; letter-spacing: .08em; margin: 8px 0 4px; }
+    .tabbar { margin-top: auto; display: flex; justify-content: space-around; padding: 7px 4px 14px; border-top: 1px solid var(--border); color: var(--t3); font-size: 9px; }
+    .tabbar .on { color: var(--accent); }
+    .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); margin-right: 5px; }
+    .cc { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 34px 14px 0; }
+    .cc .tile { aspect-ratio: 1; border-radius: 16px; background: rgba(255,255,255,.14); display: grid; place-items: center; font-size: 22px; }
+    .cc .tile.on { background: #ff9f0a; }
+    .pip { position: absolute; right: 10px; top: 46px; width: 92px; padding: 6px; border-radius: 9px; background: #111; border: 1px solid #333; font-size: 9px; text-align: center; z-index: 2; }
+  </style>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+  <header class="top">
+    <a class="brand" href="./"><img src="logo.svg" width="30" height="30" alt=""><span><b>LOC CHANGER</b><small>Tuto iPhone</small></span></a>
+    <nav class="tabs"><a href="./">Accueil</a><a href="#install">Installer</a><a href="#appairer">Appairer</a><a href="#wifi">Wi-Fi</a><a href="#4g">4G/5G</a><a href="#aide">Aide</a></nav>
+  </header>
+
+  <main class="t-wrap">
+    <section class="t-hero">
+      <h1>Changer la position de son iPhone, pas à pas</h1>
+      <p>Installation une fois avec l'ordinateur, puis tout se fait sur l'iPhone : appairage sans PC, téléportation en Wi-Fi comme en 4G/5G. Comptez 10 minutes la première fois.</p>
+      <div class="t-toc">
+        <a href="#install">1 · Installer</a><a href="#wireguard">2 · WireGuard</a><a href="#appairer">3 · Appairer sans PC</a><a href="#wifi">4 · Se téléporter (Wi-Fi)</a><a href="#4g">5 · En 4G/5G</a><a href="#aide">Problèmes</a>
+      </div>
+    </section>
+
+    <!-- 1. INSTALLATION -->
+    <section class="t-part" id="install">
+      <h2><span class="n">1</span>Installer l'app sur l'iPhone</h2>
+      <p class="lead">Avec un Apple ID gratuit, Apple impose un ordinateur pour installer l'app (et la réinstaller tous les 7 jours).</p>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">1.1</span>Depuis le PC</h3>
+          <ol>
+            <li>Ouvrez <b>LOC CHANGER</b> sur le PC (Windows ou Mac) › rubrique <b>iPhone</b>.</li>
+            <li>Branchez l'iPhone avec le câble, déverrouillez-le, touchez <b>« Se fier »</b>.</li>
+            <li>Étape « Installer » : entrez votre Apple ID (uniquement sur votre PC), puis le code reçu.</li>
+          </ol>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+          <div style="margin:auto 14px;text-align:center">
+            <div style="font-size:14px;font-weight:700;margin-bottom:6px">Se fier à cet ordinateur ?</div>
+            <div style="color:#8e8e93;margin-bottom:12px">Vos réglages et données seront accessibles depuis cet ordinateur.</div>
+            <div class="grp"><div class="row hl tap" style="justify-content:center;color:#0a84ff;font-weight:600">Se fier</div><div class="row" style="justify-content:center;color:#0a84ff">Ne pas se fier</div></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">1.2</span>Autoriser l'app</h3>
+          <p>Réglages › <b>Général</b> › <b>VPN et gestion de l'appareil</b> › votre Apple ID › <b>Faire confiance</b>.</p>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+          <div class="nav"><small>‹ Général</small>VPN et gestion…</div>
+          <div class="grp"><div class="row"><span class="ic" style="background:#636366">⚙</span>VPN<span class="v chev">Non connecté</span></div></div>
+          <div style="color:#8e8e93;padding:8px 14px 0;font-size:9px">APP DE DÉVELOPPEUR</div>
+          <div class="grp"><div class="row hl tap"><span class="ic" style="background:#0a84ff">✉</span>votre Apple ID<span class="v chev"></span></div></div>
+        </div></div>
+      </div>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">1.3</span>Activer le mode développeur</h3>
+          <p>Réglages › <b>Confidentialité et sécurité</b> › tout en bas › <b>Mode développeur</b> › activer, puis <b>Redémarrer</b>. Après le redémarrage, confirmez « Activer ».</p>
+          <div class="t-note">La ligne « Mode développeur » n'apparaît qu'une fois l'app installée par le PC.</div>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+          <div class="nav"><small>‹ Confidentialité</small>Mode développeur</div>
+          <div class="grp"><div class="row hl">Mode développeur<span class="sw"></span></div></div>
+          <div style="color:#8e8e93;padding:6px 14px;font-size:9px">Le mode développeur permet d'utiliser des outils de développement. L'iPhone redémarre pour l'activer.</div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 2. WIREGUARD -->
+    <section class="t-part" id="wireguard">
+      <h2><span class="n">2</span>Activer le tunnel WireGuard</h2>
+      <p class="lead">Un tunnel local, à l'intérieur de l'iPhone : votre Internet ne passe pas dedans et reste aussi rapide.</p>
+      <div class="t-step">
+        <div>
+          <ol>
+            <li>Installez <b>WireGuard</b> depuis l'App Store (gratuit).</li>
+            <li>LOC CHANGER › onglet <b>4G/5G</b> › carte « Tunnel WireGuard » › <b>Profil</b> › ouvrir avec <b>WireGuard</b> › Autoriser.</li>
+            <li>Dans WireGuard, activez <b>LOC-CHANGER</b>. Dans le profil, « Activation à la demande » : cochez <b>Wi-Fi</b> et <b>Cellulaire</b>.</li>
+          </ol>
+          <div class="t-note t-ok">Dans LOC CHANGER, la carte « Tunnel WireGuard » passe au vert : « Actif ».</div>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● VPN</span></div>
+          <div class="nav"><small>‹ WireGuard</small>LOC-CHANGER</div>
+          <div class="grp"><div class="row hl">Actif<span class="sw"></span></div></div>
+          <div style="color:#8e8e93;padding:8px 14px 0;font-size:9px">PAIR</div>
+          <div class="grp">
+            <div class="row">Point de terminaison<span class="v">127.0.0.1:51821</span></div>
+            <div class="row">IP autorisées<span class="v">10.7.0.1/32</span></div>
+          </div>
+          <div style="color:#8e8e93;padding:8px 14px 0;font-size:9px">ACTIVATION À LA DEMANDE</div>
+          <div class="grp"><div class="row">Wi-Fi<span class="sw"></span></div><div class="row">Cellulaire<span class="sw"></span></div></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 3. APPAIRAGE SANS PC -->
+    <section class="t-part" id="appairer">
+      <h2><span class="n">3</span>Appairer sur l'iPhone, sans PC</h2>
+      <p class="lead">Une seule fois, en <b>Wi-Fi</b>. iOS 27 ou plus récent.</p>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">3.1</span>Démarrer dans LOC CHANGER</h3>
+          <p>Onglet <b>4G/5G</b> › carte « Gestion du jumelage » › <b>Appairer sur l'iPhone (sans PC)</b> › <b>Démarrer</b>.</p>
+          <p>L'app affiche « En attente » et une petite <b>fenêtre flottante</b> : laissez-la, elle garde l'app active.</p>
+        </div>
+        <div class="phone"><div class="scr app">
+          <div class="sb"><span>9:41</span><span>●●● Wi-Fi</span></div>
+          <div class="nav">Appairer sur l'iPhone</div>
+          <div class="card"><b>Sans ordinateur</b><p>L'iPhone s'appaire directement avec LOC CHANGER.</p></div>
+          <div class="card"><b>⏳ En attente</b><p>Touchez LOC CHANGER dans Réglages › Développeur.</p><div class="btn">Ouvrir Réglages</div><div class="btn">Annuler</div></div>
+        </div></div>
+      </div>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">3.2</span>Réglages › Développeur</h3>
+          <ol>
+            <li>Ouvrez <b>Réglages</b> et revenez à l'écran principal (flèche ‹ en haut à gauche si besoin).</li>
+            <li>Descendez et touchez <b>Développeur</b>.</li>
+            <li>Touchez l'option d'appairage avec un ordinateur (<b>« Pair with Host »</b>, l'intitulé dépend de la langue d'iOS), puis <b>LOC CHANGER</b>.</li>
+          </ol>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● Wi-Fi</span></div>
+          <div class="nav"><small>‹ Réglages</small>Développeur</div>
+          <div class="grp"><div class="row">Mode sombre<span class="sw off"></span></div></div>
+          <div style="color:#8e8e93;padding:8px 14px 0;font-size:9px">APPAIRAGE</div>
+          <div class="grp"><div class="row hl tap">Pair with Host<span class="v chev"></span></div></div>
+          <div style="color:#8e8e93;padding:8px 14px 0;font-size:9px">HÔTES DISPONIBLES</div>
+          <div class="grp"><div class="row"><span class="ic" style="background:var(--accent)">L</span>LOC CHANGER</div></div>
+        </div></div>
+      </div>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">3.3</span>Saisir le code</h3>
+          <p>LOC CHANGER affiche un <b>code à 6 chiffres</b>. Il est déjà copié et visible dans la fenêtre flottante : collez-le ou tapez-le dans Réglages.</p>
+          <div class="t-note t-ok">Retour dans LOC CHANGER : « iPhone appairé avec LOC CHANGER ». C'est fait pour de bon.</div>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● Wi-Fi</span></div>
+          <div class="pip">LOC CHANGER<br><b style="font-size:13px">Code : 482 913</b></div>
+          <div style="margin:70px 14px 0;text-align:center">
+            <div style="font-size:13px;font-weight:700">Saisissez le code</div>
+            <div style="color:#8e8e93;margin:4px 0 10px">affiché par LOC CHANGER</div>
+            <div class="pin" style="color:#fff">482 913</div>
+          </div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 4. WI-FI -->
+    <section class="t-part" id="wifi">
+      <h2><span class="n">4</span>Se connecter et se téléporter (Wi-Fi)</h2>
+      <div class="t-step">
+        <div>
+          <ol>
+            <li>Onglet <b>4G/5G</b> › <b>Tester la connexion</b> : tous les voyants passent au vert.</li>
+            <li><b>Connecter</b>. La première fois, touchez <b>« Monter l'image développeur »</b> si demandé (Internet nécessaire).</li>
+            <li>Onglet <b>Carte</b> : cherchez un lieu ou touchez la carte, puis <b>Téléporter</b>.</li>
+          </ol>
+          <div class="t-note t-ok">« Localisation opérationnelle » au vert = iOS a confirmé la nouvelle position.</div>
+        </div>
+        <div class="phone"><div class="scr app">
+          <div class="sb"><span>9:41</span><span>●●● Wi-Fi</span></div>
+          <div class="nav">4G / 5G</div>
+          <div class="card">
+            <p><span class="dot"></span>Tunnel démarré</p><p><span class="dot"></span>Tunnel connecté</p><p><span class="dot"></span>Échanges de données</p>
+            <p><span class="dot"></span>Service de l'iPhone accessible</p><p><span class="dot"></span>Session établie</p><p><span class="dot"></span>Localisation opérationnelle</p>
+            <div class="btn">Tester la connexion</div>
+          </div>
+          <div class="card"><b>Connexion à l'iPhone</b><div class="btn red">Connecter</div></div>
+          <div class="tabbar"><span>Accueil</span><span>Carte</span><span class="on">4G/5G</span><span>Réglages</span></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- 5. 4G/5G -->
+    <section class="t-part" id="4g">
+      <h2><span class="n">5</span>Dehors, en 4G/5G</h2>
+      <p class="lead">En 4G/5G, iOS empêche WireGuard de joindre l'app : il faut passer <b>une fois par le mode avion</b> (même méthode que GeoPort). LOC CHANGER le détecte et affiche la marche à suivre dès que vous touchez <b>Connecter</b>.</p>
+      <div class="t-step">
+        <div>
+          <ol>
+            <li>WireGuard reste <b>activé</b>.</li>
+            <li>Ouvrez le <b>Centre de contrôle</b> (glisser depuis le coin en haut à droite) et activez le <b>mode avion</b> ✈.</li>
+            <li>LOC CHANGER se connecte <b>tout seul</b> et affiche « Connecté en mode avion ».</li>
+            <li>Désactivez le mode avion : <b>la position et la 4G/5G restent actives</b>. Téléportez-vous depuis la Carte.</li>
+          </ol>
+          <div class="t-note">Déjà connecté en Wi-Fi avant de sortir ? La connexion peut continuer en 4G/5G. Si elle se coupe hors Wi-Fi, LOC CHANGER affiche la marche à suivre : refaites simplement le mode avion.</div>
+        </div>
+        <div class="phone"><div class="scr" style="background:linear-gradient(#1a1a1d,#0b0b0c)">
+          <div class="sb"><span>9:41</span><span>✈ VPN</span></div>
+          <div class="cc">
+            <div class="tile on hl">✈</div><div class="tile">📶</div><div class="tile">ᯤ</div><div class="tile">ʙ</div>
+          </div>
+          <div class="card" style="margin-top:16px"><b style="color:var(--ok)">✈ Connecté en mode avion</b><p>Désactivez-le maintenant : la position et la 4G/5G restent actives.</p></div>
+        </div></div>
+      </div>
+    </section>
+
+    <!-- AIDE -->
+    <section class="t-part" id="aide">
+      <h2><span class="n">?</span>Problèmes fréquents</h2>
+      <div class="t-step" style="grid-template-columns:1fr">
+        <div>
+          <h3>« Tunnel WireGuard inactif » ou voyants gris</h3>
+          <p>Ouvrez WireGuard et activez LOC-CHANGER, puis « Tester la connexion ».</p>
+          <h3>« refuse la connexion : sans Wi-Fi… mode avion »</h3>
+          <p>Vous êtes en 4G/5G : suivez l'étape 5 (mode avion).</p>
+          <h3>« L'iPhone ne reconnaît pas cet appairage »</h3>
+          <p>Refaites l'étape 3 (Appairer sur l'iPhone), en Wi-Fi.</p>
+          <h3>« Image développeur absente »</h3>
+          <p>Touchez « Monter l'image développeur » (une fois après chaque redémarrage de l'iPhone, Internet nécessaire).</p>
+          <h3>L'app ne s'ouvre plus</h3>
+          <p>Après 7 jours (Apple ID gratuit), réinstallez-la depuis LOC CHANGER sur le PC : vos réglages sont gardés.</p>
+          <div class="t-note">Le Wi-Fi est nécessaire pour l'appairage (étape 3). Ensuite, Wi-Fi ou 4G/5G au choix.</div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

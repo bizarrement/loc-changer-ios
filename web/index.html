@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0A0A0B">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="LOC CHANGER">
+  <meta name="description" content="LOC CHANGER pour iPhone : installation, mises à jour, licence. Created by Asko.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>LOC CHANGER</title>
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="glow" aria-hidden="true"></div>
+
+  <header class="top">
+    <a class="brand" href="#">
+      <img src="logo.svg" alt="" width="34" height="34">
+      <span><b>LOC CHANGER</b><small>Created by Asko</small></span>
+    </a>
+    <nav class="tabs" aria-label="Sections">
+      <a href="tuto.html">Tuto illustré</a><a href="#maj">Mises à jour</a><a href="#licence">Licence</a><a href="#guide">Guide</a><a href="#diag">Aide</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ACCUEIL -->
+    <section class="hero reveal">
+      <div class="pill" id="statusPill" data-state="loading"><i></i><span>Recherche de la dernière version…</span></div>
+      <h1>Votre position,<br><em>où vous voulez.</em></h1>
+      <p class="lead">L'app LOC CHANGER pour iPhone : téléportation, déplacements à pied, à vélo ou en voiture,
+        itinéraires, tracés GPX. Directement depuis l'iPhone, en Wi-Fi comme en 4G/5G.</p>
+      <button class="btn primary big" id="installBtn" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M5 21h14"/></svg>
+        Installer LOC CHANGER
+      </button>
+      <p class="fine" id="heroNote">Gratuit avec votre Apple ID. Licence LOC CHANGER requise.</p>
+      <div class="stats">
+        <div><span>Version</span><b id="statVersion">—</b></div>
+        <div><span>Publiée</span><b id="statDate">—</b></div>
+        <div><span>Signature</span><b id="statSig">—</b></div>
+      </div>
+    </section>
+
+    <!-- MISES À JOUR -->
+    <section class="card reveal" id="maj">
+      <h2><span class="ico">↻</span>Mises à jour</h2>
+      <p>L'app vérifie seule la dernière version signée par l'auteur et l'annonce sur son accueil. La nouvelle version
+        s'installe <b>depuis LOC CHANGER sur le PC</b> (rubrique iPhone) : licence, jumelage et réglages sont conservés.
+        Avec un Apple ID gratuit, Apple limite chaque installation à <b>7 jours</b> : réinstallez depuis le PC avant
+        l'échéance (l'app affiche la date). Entre deux, le PC peut rester éteint.</p>
+      <div class="notes" id="notes" hidden></div>
+      <div class="row">
+        <a class="btn primary" href="locchanger://update" data-app-link>Voir la mise à jour dans l'app</a>
+      </div>
+      <p class="fine warnline" id="appLinkHint" hidden>L'app ne s'est pas ouverte ? Elle n'est pas installée ou sa
+        signature a expiré : suivez <a href="#guide">l'installation</a>.</p>
+
+      <details class="acc">
+        <summary>J'utilise SideStore (option)</summary>
+        <p>SideStore fait la même chose dans une app séparée (il occupe une des 3 places d'app gratuites
+          et utilise son propre VPN). LOC CHANGER n'en a pas besoin.</p>
+        <div class="row">
+          <a class="btn ghost" id="sideInstall" href="#">Installer avec SideStore</a>
+          <a class="btn ghost" id="sideSource" href="#">Ajouter la source</a>
+        </div>
+      </details>
+    </section>
+
+    <!-- LICENCE -->
+    <section class="card reveal" id="licence">
+      <h2><span class="ico">✓</span>Vérifier une licence</h2>
+      <p>La vérification se fait <b>dans ce navigateur</b>, avec le registre signé par l'auteur : rien n'est envoyé.</p>
+      <form id="licForm" autocomplete="off" novalidate>
+        <label>Clé de licence
+          <input id="licKey" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="LOC-XXXX-XXXX-XXXX-XXXX" maxlength="40">
+        </label>
+        <label>Code iPhone <small>(app › Réglages › Code iPhone)</small>
+          <input id="licCode" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="30">
+        </label>
+        <button class="btn primary" type="submit" id="licBtn">Vérifier</button>
+      </form>
+      <div class="result" id="licResult" hidden></div>
+    </section>
+
+    <!-- GUIDE -->
+    <section class="card reveal" id="guide">
+      <h2><span class="ico">1</span>Première installation</h2>
+      <p class="callout">Apple n'autorise pas l'installation d'une app signée avec un Apple ID gratuit par un simple
+        bouton Safari : l'installation et les nouvelles versions passent par un ordinateur (environ 5 minutes).
+        L'utilisation au quotidien se fait ensuite depuis l'iPhone seul, PC éteint.</p>
+      <ol class="steps">
+        <li>Sur le PC, installez <b>LOC CHANGER pour Windows</b> et ouvrez la rubrique <b>iPhone</b>.
+          <a href="https://github.com/bizarrement/brelkin-41/releases/latest" rel="noopener">Télécharger</a></li>
+        <li>Branchez l'iPhone, déverrouillez-le, touchez <b>« Se fier »</b>.</li>
+        <li>Étape 1 : <b>mode développeur</b> (l'iPhone redémarre ; confirmez « Activer »).</li>
+        <li>Étape 2 : <b>Installer</b> avec votre Apple ID (saisi dans LOC CHANGER, envoyé seulement à Apple), puis sur
+          l'iPhone : Réglages › Général › VPN et gestion de l'appareil › votre Apple ID › <b>Faire confiance</b>.</li>
+        <li>Étape 3 : <b>Appairage</b> (copié dans l'app de l'iPhone).</li>
+        <li>Étape 4 : installez <b>WireGuard</b> (App Store) et scannez le QR code.</li>
+        <li>Ouvrez LOC CHANGER, activez votre licence. C'est fini : la position se change depuis l'iPhone seul.</li>
+      </ol>
+      <p class="fine">À refaire seulement après une réinitialisation de l'iPhone ou un changement d'Apple ID.</p>
+    </section>
+
+    <!-- DIAGNOSTIC -->
+    <section class="card reveal" id="diag">
+      <h2><span class="ico">?</span>Diagnostic et aide</h2>
+      <ul class="checks" id="checks"></ul>
+      <details class="acc"><summary>« Impossible de vérifier l'app » / l'app ne s'ouvre plus</summary>
+        <p>La signature de 7 jours a expiré. Si l'app ne s'ouvre plus du tout, réinstallez-la depuis le PC (étape 2).
+          Réinstallez avant l'échéance de 7 jours (date affichée dans l'app).</p></details>
+      <details class="acc"><summary>« Le tunnel 10.7.0.1 ne répond pas »</summary>
+        <p>Ouvrez WireGuard et activez le tunnel LOC-CHANGER, puis l'app LOC CHANGER (elle doit être ouverte au moins une
+          fois). App › 4G/5G › « Tester le tunnel » indique où ça bloque.</p></details>
+      <details class="acc"><summary>« Nombre maximal de certificats »</summary>
+        <p>Dans l'app › Mise à jour, cochez « Remplacer l'ancien certificat », puis recommencez.</p></details>
+      <details class="acc"><summary>« Limite d'identifiants d'app »</summary>
+        <p>Apple autorise 10 nouveaux identifiants d'app par semaine avec un Apple ID gratuit. Attendez quelques jours ;
+          réinstaller LOC CHANGER réutilise le même identifiant.</p></details>
+      <details class="acc"><summary>« Fichier d'appairage absent »</summary>
+        <p>Refaites l'étape 3 de la rubrique iPhone sur le PC (l'iPhone a été réinitialisé ou l'app réinstallée à neuf).</p></details>
+      <details class="acc"><summary>Code de vérification Apple</summary>
+        <p>Il s'affiche sur vos appareils Apple. L'app propose aussi l'envoi par SMS.</p></details>
+    </section>
+  </main>
+
+  <footer>
+    <img src="logo.svg" alt="" width="22" height="22">
+    <p><b>LOC CHANGER</b> · Created by Asko</p>
+    <p class="fine">Logiciel libre (GPL-3.0), basé sur GeoPort. Composants : idevice (MIT), boringtun (BSD-3).
+      Code source sur demande auprès du vendeur.</p>
+  </footer>
+
+  <!-- Choix d'installation -->
+  <div class="sheet-wrap" id="sheet" hidden>
+    <div class="scrim" data-close></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+      <div class="grab" aria-hidden="true"></div>
+      <h3 id="sheetTitle">Installer LOC CHANGER</h3>
+      <button class="choice" type="button" data-choice="app">
+        <b>LOC CHANGER est déjà sur cet iPhone</b>
+        <span>Ouvre l'app : elle télécharge la dernière version et se réinstalle.</span>
+      </button>
+      <button class="choice" type="button" data-choice="first">
+        <b>Première installation</b>
+        <span>Une seule fois, avec le PC. Ensuite, tout se fait ici.</span>
+      </button>
+      <button class="choice" type="button" data-choice="sidestore">
+        <b>J'utilise SideStore</b>
+        <span>Option : installation par SideStore.</span>
+      </button>
+      <button class="btn ghost" type="button" data-close>Fermer</button>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

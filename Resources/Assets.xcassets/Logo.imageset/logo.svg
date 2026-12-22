@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="LOC CHANGER">
+  <!-- LOC CHANGER — symbole : repère de position dont le cœur est une rotation (changer de lieu). -->
+  <defs>
+    <linearGradient id="lc-pin" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F25457"/>
+      <stop offset="1" stop-color="#C42B2E"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#lc-pin)" d="M32 5C21.5 5 13 13.5 13 24c0 13.5 15.2 30.4 18 33.4a1.4 1.4 0 0 0 2 0C35.8 54.4 51 37.5 51 24 51 13.5 42.5 5 32 5Z"/>
+  <circle cx="32" cy="24" r="12.5" fill="#0A0A0B"/>
+  <g fill="none" stroke="#F4F4F5" stroke-width="2.6" stroke-linecap="round">
+    <path d="M24.01 21.09A8.5 8.5 0 0 1 38.51 18.54"/>
+    <path d="M39.99 26.91A8.5 8.5 0 0 1 25.49 29.46"/>
+  </g>
+  <g fill="#F4F4F5" stroke="#F4F4F5" stroke-width="0.8" stroke-linejoin="round">
+    <path d="M40.57 20.99 40.65 16.74 36.37 20.34Z"/>
+    <path d="M23.43 27.01 23.35 31.26 27.63 27.66Z"/>
+  </g>
+</svg>
