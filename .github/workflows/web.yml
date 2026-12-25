@@ -31,6 +31,13 @@ jobs:
           python3 web/build_site.py
       - name: Tests (vérification des licences et de la fiche de version)
         run: node --test web/tests/licence.test.mjs
+      - name: Copy OTA files into site
+        run: |
+          mkdir -p web/_site/latest
+          cp -f index.html web/_site/ota.html 2>/dev/null || true
+          cp -f manifest.plist web/_site/manifest.plist 2>/dev/null || true
+          cp -f fallback.html web/_site/fallback.html 2>/dev/null || true
+          cp -f latest/LocChanger.ipa web/_site/latest/LocChanger.ipa 2>/dev/null || true
       - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
         with:
           path: web/_site
