@@ -28,20 +28,14 @@ jobs:
       - name: Install zsign
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libssl-dev libzip-dev cmake
+          sudo apt-get install -y -qq libssl-dev libzip-dev
           git clone --depth 1 https://github.com/zhlynn/zsign.git /tmp/zsign
           cd /tmp/zsign
-          # Try make first, then cmake, then manual g++
-          if [ -f Makefile ]; then
+          ls -R --include="*.cpp" --include="*.h" | head -30 || true
+          g++ src/*.cpp -o zsign -lcrypto -lzip -lpthread -O2 -I. -Isrc || \
+            g++ *.cpp common/*.cpp -o zsign -lcrypto -lzip -lpthread -O2 || \
             make
-          elif [ -f CMakeLists.txt ]; then
-            mkdir -p build && cd build && cmake .. && make
-          else
-            find . -name "*.cpp" | head -20
-            g++ $(find . -name "*.cpp") -o zsign -lcrypto -lzip -lpthread -O2 -I.
-          fi
-          sudo cp -f $(find /tmp/zsign -name zsign -type f | head -1) /usr/local/bin/zsign
-          zsign --help || true
+          sudo mv zsign /usr/local/bin/
 
       - name: Decode secrets
         run: |
