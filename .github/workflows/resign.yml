@@ -29,7 +29,7 @@ jobs:
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq libssl-dev libzip-dev
-          git clone --depth 1 https://github.com/nicetransition/zsign.git /tmp/zsign
+          git clone --depth 1 https://github.com/zhlynn/zsign.git /tmp/zsign
           cd /tmp/zsign
           g++ *.cpp common/*.cpp -o zsign -lcrypto -lzip -lpthread -O2
           sudo mv zsign /usr/local/bin/
