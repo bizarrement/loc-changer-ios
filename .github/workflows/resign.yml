@@ -32,7 +32,7 @@ jobs:
           git clone --depth 1 https://github.com/zhlynn/zsign.git /tmp/zsign
           cd /tmp/zsign/build/linux
           make clean && make
-          sudo mv /tmp/zsign/build/linux/zsign /usr/local/bin/
+          sudo mv /tmp/zsign/bin/zsign /usr/local/bin/
 
       - name: Decode secrets
         run: |
