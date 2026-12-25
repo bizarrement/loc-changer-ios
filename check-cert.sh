@@ -19,6 +19,7 @@ WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
 
 openssl pkcs12 -in "$P12" -passin "pass:$PASS" -clcerts -nokeys -out "$WORK/cert.pem" 2>/dev/null \
+    || openssl pkcs12 -in "$P12" -passin "pass:$PASS" -clcerts -nokeys -out "$WORK/cert.pem" -legacy 2>/dev/null \
     || { echo "ERREUR: impossible d'ouvrir le .p12 (mauvais mot de passe ?)"; exit 1; }
 
 [ -s "$WORK/cert.pem" ] || { echo "ERREUR: aucun certificat trouvé dans le .p12"; exit 1; }
@@ -58,7 +59,8 @@ if [ -n "$OCSP_URI" ]; then
     echo "Vérification OCSP: $OCSP_URI"
     openssl x509 -in "$WORK/cert.pem" -noout -issuer_hash > /dev/null 2>&1
     # Extraire le cert issuer pour la requête OCSP
-    openssl pkcs12 -in "$P12" -passin "pass:$PASS" -cacerts -nokeys -out "$WORK/ca.pem" 2>/dev/null || true
+    openssl pkcs12 -in "$P12" -passin "pass:$PASS" -cacerts -nokeys -out "$WORK/ca.pem" 2>/dev/null \
+        || openssl pkcs12 -in "$P12" -passin "pass:$PASS" -cacerts -nokeys -out "$WORK/ca.pem" -legacy 2>/dev/null || true
     if [ -s "$WORK/ca.pem" ]; then
         OCSP_RESULT=$(openssl ocsp -issuer "$WORK/ca.pem" -cert "$WORK/cert.pem" \
             -url "$OCSP_URI" -resp_text 2>&1 || true)
