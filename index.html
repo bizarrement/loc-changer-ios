@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOC CHANGER — Installation</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d0d;--card:#1a1a1a;--accent:#5e5ce6;--accent-hover:#7a78ec;--text:#f5f5f7;--dim:#86868b;--warn:#ff9f0a;--border:#2c2c2e}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem}
+.container{max-width:420px;width:100%}
+.logo{font-size:1.6rem;font-weight:700;letter-spacing:.02em;text-align:center;margin-bottom:.25rem}
+.version{text-align:center;color:var(--dim);font-size:.8rem;margin-bottom:2rem}
+.safari-warn{display:none;background:#2c1a00;border:1px solid var(--warn);border-radius:12px;padding:1rem;margin-bottom:1.5rem;font-size:.85rem;color:var(--warn);text-align:center}
+.install-btn{display:block;width:100%;padding:1rem;background:var(--accent);color:#fff;text-align:center;text-decoration:none;border-radius:12px;font-size:1.05rem;font-weight:600;transition:background .2s}
+.install-btn:active{background:var(--accent-hover)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-top:1.5rem}
+.card h2{font-size:.95rem;font-weight:600;margin-bottom:.75rem}
+.step{display:flex;gap:.75rem;margin-bottom:.75rem;font-size:.85rem;color:var(--dim)}
+.step-num{flex-shrink:0;width:24px;height:24px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.75rem;font-weight:700}
+.step:last-child{margin-bottom:0}
+.fallback{text-align:center;margin-top:2rem;font-size:.8rem;color:var(--dim)}
+.fallback a{color:var(--accent)}
+.footer{margin-top:auto;padding-top:2rem;text-align:center;font-size:.7rem;color:var(--dim)}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo">LOC CHANGER</div>
+  <div class="version" id="version">v0.9.4 — <span id="build-date"></span></div>
+
+  <div class="safari-warn" id="safari-warn">
+    Ouvrez cette page dans <strong>Safari</strong> pour installer l'app.<br>
+    Les navigateurs intégrés (Instagram, Discord, etc.) bloquent l'installation.
+  </div>
+
+  <a class="install-btn" id="install-btn"
+     href="itms-services://?action=download-manifest&url=https://bizarrement.github.io/tovaru-58/manifest.plist">
+    Installer LOC CHANGER
+  </a>
+
+  <div class="card">
+    <h2>Après l'installation</h2>
+    <div class="step"><span class="step-num">1</span><span>Ouvrez <strong>Réglages</strong></span></div>
+    <div class="step"><span class="step-num">2</span><span><strong>Général</strong> → <strong>VPN et gestion de l'appareil</strong></span></div>
+    <div class="step"><span class="step-num">3</span><span>Touchez le profil d'entreprise affiché</span></div>
+    <div class="step"><span class="step-num">4</span><span>Touchez <strong>Faire confiance</strong> puis confirmez</span></div>
+    <div class="step"><span class="step-num">5</span><span>Lancez LOC CHANGER depuis l'écran d'accueil</span></div>
+  </div>
+
+  <div class="fallback">
+    Certificat révoqué ?
+    <a href="fallback.html">Installation alternative (SideInstaller)</a>
+  </div>
+</div>
+
+<div class="footer">LOC CHANGER — distribution interne</div>
+
+<script>
+document.getElementById('build-date').textContent = new Date().toLocaleDateString('fr-FR');
+
+// Détection navigateur intégré (WebView)
+(function() {
+  var ua = navigator.userAgent || '';
+  var dominated = /FBAN|FBAV|Instagram|Line|Twitter|Snapchat|Discord|Telegram/i.test(ua);
+  var standalone = navigator.standalone;
+  var safari = /Safari/i.test(ua) && !/CriOS|FxiOS|OPiOS|EdgiOS/i.test(ua);
+  if (dominated || (!safari && !standalone && /iPhone|iPad|iPod/i.test(ua))) {
+    document.getElementById('safari-warn').style.display = 'block';
+  }
+})();
+</script>
+
+</body>
+</html>
