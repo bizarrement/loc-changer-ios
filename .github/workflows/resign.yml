@@ -30,12 +30,9 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y -qq libssl-dev libzip-dev
           git clone --depth 1 https://github.com/zhlynn/zsign.git /tmp/zsign
-          cd /tmp/zsign
-          ls -R --include="*.cpp" --include="*.h" | head -30 || true
-          g++ src/*.cpp -o zsign -lcrypto -lzip -lpthread -O2 -I. -Isrc || \
-            g++ *.cpp common/*.cpp -o zsign -lcrypto -lzip -lpthread -O2 || \
-            make
-          sudo mv zsign /usr/local/bin/
+          cd /tmp/zsign/build/linux
+          make clean && make
+          sudo mv /tmp/zsign/build/linux/zsign /usr/local/bin/
 
       - name: Decode secrets
         run: |
