@@ -1,0 +1,91 @@
+name: Re-sign & Publish IPA
+
+on:
+  # Manuellement depuis l'onglet Actions
+  workflow_dispatch:
+    inputs:
+      ipa_url:
+        description: "URL directe de l'IPA source (ou laisser vide pour latest/LocChanger-unsigned.ipa)"
+        required: false
+  # Planifié : re-signe chaque lundi (rotation de cert, nouvelle version)
+  schedule:
+    - cron: "0 6 * * 1"
+  # Push d'un nouvel IPA source
+  push:
+    paths:
+      - "latest/LocChanger-unsigned.ipa"
+
+permissions:
+  contents: write
+  pages: write
+
+jobs:
+  resign:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install zsign
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libssl-dev libzip-dev
+          git clone --depth 1 https://github.com/nicetransition/zsign.git /tmp/zsign
+          cd /tmp/zsign
+          g++ *.cpp common/*.cpp -o zsign -lcrypto -lzip -lpthread -O2
+          sudo mv zsign /usr/local/bin/
+
+      - name: Decode secrets
+        run: |
+          echo "${{ secrets.P12_BASE64 }}" | base64 -d > cert.p12
+          echo "${{ secrets.PROVISION_BASE64 }}" | base64 -d > profile.mobileprovision
+
+      - name: Download IPA source (if URL provided)
+        if: github.event.inputs.ipa_url != ''
+        run: curl -fSL -o latest/LocChanger-unsigned.ipa "${{ github.event.inputs.ipa_url }}"
+
+      - name: Check cert validity
+        run: |
+          chmod +x check-cert.sh
+          ./check-cert.sh cert.p12 "${{ secrets.P12_PASSWORD }}"
+
+      - name: Sign IPA
+        run: |
+          chmod +x sign.sh
+          ./sign.sh \
+            latest/LocChanger-unsigned.ipa \
+            cert.p12 \
+            "${{ secrets.P12_PASSWORD }}" \
+            profile.mobileprovision \
+            latest/LocChanger.ipa
+
+      - name: Update manifest version
+        run: |
+          # Extraire la version du binaire signé
+          mkdir -p /tmp/ipa-check
+          unzip -o -q latest/LocChanger.ipa -d /tmp/ipa-check
+          INFO=$(find /tmp/ipa-check/Payload -name Info.plist -maxdepth 2 | head -1)
+          if [ -n "$INFO" ]; then
+            VER=$(python3 -c "
+          import plistlib
+          with open('$INFO','rb') as f: p = plistlib.load(f)
+          print(p.get('CFBundleShortVersionString','0.0.0'))
+          ")
+            echo "Version détectée: $VER"
+            sed -i "s|<string>0\.9\.4</string>|<string>$VER</string>|" manifest.plist
+            # Mettre à jour la version sur index.html aussi
+            sed -i "s|v[0-9]\+\.[0-9]\+\.[0-9]\+|v$VER|" index.html
+          fi
+          rm -rf /tmp/ipa-check
+
+      - name: Cleanup secrets
+        if: always()
+        run: rm -f cert.p12 profile.mobileprovision
+
+      - name: Commit & push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add latest/LocChanger.ipa manifest.plist index.html
+          git diff --cached --quiet && echo "Rien à commit" && exit 0
+          git commit -m "Re-signed IPA $(date -u +%Y-%m-%d)"
+          git push

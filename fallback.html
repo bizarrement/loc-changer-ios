@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOC CHANGER — Installation alternative</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--bg:#0d0d0d;--card:#1a1a1a;--accent:#ff9f0a;--text:#f5f5f7;--dim:#86868b;--border:#2c2c2e}
+body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",sans-serif;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:2rem 1rem}
+.container{max-width:420px;width:100%}
+.logo{font-size:1.4rem;font-weight:700;text-align:center;margin-bottom:.25rem}
+.sub{text-align:center;color:var(--accent);font-size:.85rem;margin-bottom:2rem}
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.25rem;margin-bottom:1.25rem}
+.card h2{font-size:.95rem;font-weight:600;margin-bottom:.75rem}
+.card p,.card li{font-size:.85rem;color:var(--dim);line-height:1.5}
+.card ol{padding-left:1.25rem}
+.card li{margin-bottom:.5rem}
+a{color:var(--accent)}
+.method{border-left:3px solid var(--accent);padding-left:1rem;margin-bottom:1rem}
+.method h3{font-size:.9rem;font-weight:600;margin-bottom:.5rem}
+.back{text-align:center;margin-top:1.5rem;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="logo">LOC CHANGER</div>
+  <div class="sub">Installation alternative — certificat révoqué ou expiré</div>
+
+  <div class="card">
+    <h2>Pourquoi cette page ?</h2>
+    <p>Le certificat enterprise utilisé pour signer l'app a été révoqué ou a expiré.
+       L'app installée affiche « App non fiable » ou refuse de s'ouvrir.
+       Voici les méthodes alternatives pour réinstaller.</p>
+  </div>
+
+  <div class="card">
+    <h2>Méthode 1 — SideStore (recommandé)</h2>
+    <div class="method">
+      <ol>
+        <li>Installer <a href="https://sidestore.io" target="_blank">SideStore</a> sur l'iPhone (suit le guide sur leur site)</li>
+        <li>Télécharger l'IPA : <a href="latest/LocChanger.ipa">LocChanger.ipa</a></li>
+        <li>Ouvrir l'IPA avec SideStore</li>
+        <li>SideStore signe avec votre Apple ID — valide 7 jours, renouvelé automatiquement</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Méthode 2 — AltStore</h2>
+    <div class="method">
+      <ol>
+        <li>Installer <a href="https://altstore.io" target="_blank">AltStore</a> (nécessite un PC/Mac pour la première installation)</li>
+        <li>Télécharger l'IPA : <a href="latest/LocChanger.ipa">LocChanger.ipa</a></li>
+        <li>Ouvrir l'IPA avec AltStore</li>
+        <li>Renouvellement automatique tous les 7 jours via Wi-Fi</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Méthode 3 — Sideloadly (PC requis)</h2>
+    <div class="method">
+      <ol>
+        <li>Télécharger <a href="https://sideloadly.io" target="_blank">Sideloadly</a> sur PC/Mac</li>
+        <li>Télécharger l'IPA : <a href="latest/LocChanger.ipa">LocChanger.ipa</a></li>
+        <li>Brancher l'iPhone, ouvrir Sideloadly, sélectionner l'IPA</li>
+        <li>Entrer votre Apple ID → l'app est signée et installée</li>
+        <li>Sur l'iPhone : Réglages → Général → VPN et gestion → Faire confiance au profil</li>
+        <li>Valide 7 jours — refaire la manipulation pour renouveler</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Note importante</h2>
+    <p>Avec un Apple ID gratuit, l'app expire après <strong>7 jours</strong>.
+       SideStore peut renouveler automatiquement. Les autres méthodes demandent
+       une manipulation manuelle chaque semaine.<br><br>
+       Un changement de certificat ou de méthode de signature peut nécessiter
+       de <strong>désinstaller puis réinstaller</strong> l'app (les données locales seront perdues).</p>
+  </div>
+
+  <div class="back"><a href="index.html">← Retour à l'installation principale</a></div>
+</div>
+
+</body>
+</html>
