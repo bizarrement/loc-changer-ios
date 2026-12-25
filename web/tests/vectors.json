@@ -1,62 +1,87 @@
 {
- "publicKey": "SgznToTWSI6Zi5fw5CdYOMnmrkqdm9ugKQH1peNMILE=",
+ "publicKey": "hyBqwAO7s6TDt5Fyn/8lJ4BbOe7K2l9Z6eMON81Mea4=",
  "registry": {
   "format": 1,
-  "updated": 1797675153,
+  "updated": 1798202331,
   "note": "test \u00e9 \"x\"\n",
   "entries": [
    {
-    "h": "fa951c5dda65febbbf4812c904f150cc",
+    "h": "a70d35b71d91f1104704f76d62d92a62",
     "m": "aacfa0dadcac2163f350",
     "s": 1,
-    "i": 1797667953,
+    "i": 1798195131,
     "e": 0,
     "p": 5,
-    "sig": "q05HXXyq6C5lE3q2Pt6OeJIobmgcQaanMp+bf1ofVt7pjhR4VDRKRKpkN5hAs4rAFoJ3m4hsCihxRj778nK8CA=="
+    "sig": "bgtuwSGNPgtJr7qWCuQaDIkgI+uDZij+97vXnq13rtUSWAJXvH1bxIVMJlWTWr5W357va1sWLDAdYExGDKE5Dw=="
    },
    {
-    "h": "9e699be4356fcd593840ae750ab79e1c",
+    "h": "3fb3e151180a1bf80c3a4b40db6158f4",
     "m": "f081c2a43ce8891d626b",
     "s": 2,
-    "i": 1797667953,
-    "e": 1800267153,
+    "i": 1798195131,
+    "e": 1800794331,
     "p": 2,
-    "sig": "khP0UXIyt8y587Oma93b7Ngko42FYfDWXXd6qD09lCqOHZxYJ7cidLG+rF2iNERSfEV+PFfdN4adTMsxh7L4AQ=="
+    "sig": "6Ns8dYbGR8xOuRPLx9ytZcBJx9Aa1QTt9bzFgZx01uBWCgaONgkxTrJcC8F6gkzBmjrZhpL6PedRvZm9uzDYBA=="
    },
    {
-    "h": "f484b410283cf26a49843faa19ffd084",
+    "h": "4e42ff21a2fe01eac071e0012d7e4a50",
     "m": "436962940e3b93cfbecc",
     "s": 3,
-    "i": 1797667953,
-    "e": 1797671553,
+    "i": 1798195131,
+    "e": 1798198731,
     "p": 2,
-    "sig": "4KPRXJF0ZkoJCp/t/ld6xk1ghktRvam/0xcjLjcAvSerU3yucazDpIddFkk2r9ze04q3Gr928mXewlv5p0cgCg=="
+    "sig": "s0iRoSzTL9CKNuIIxNJB8z7IwGcw/uRHy3rWly8MTPrgHASiAwPeO/cEtowHQjCsleeUUlINZjpSM/kloz2aCg=="
+   },
+   {
+    "h": "4e5a991a42c07a42a4d3bde6c65be9be",
+    "m": "5be1188b72e8029a9e46",
+    "s": 10,
+    "i": 1798195131,
+    "e": 0,
+    "p": 5,
+    "sig": "J4WTyAhID6oMtVJCXI466oW2PyD22JhP9gjU36qiK1M2xs9Mi8CzdOU5iupl5rLxHSUhYPnchOnVpAvBQKoSAA=="
+   },
+   {
+    "h": "4e5a991a42c07a42a4d3bde6c65be9be",
+    "m": "6bc1c82e92d2b2004cec",
+    "s": 11,
+    "i": 1798195131,
+    "e": 0,
+    "p": 5,
+    "sig": "GQm22qcXayo6FN3Od4Zo1EvuSDZU9zZjxzLMRZ7s7+nutRctek47TJ9FXfyf8jPV3JPHI+/hvedlAo6wxVJlAg=="
    }
   ],
-  "sig": "aeYVKS10vU418pkoq40A7lE0GAO8aoUo6aTQG+1zSBHvtUPXYdqoZouBNmoBUpjNJyJr5qNyNjHfOvNZb+/fBw=="
+  "sig": "6zPYzw8OLuGrrk5SJfKSq5DtPuNqn29seW6CQ7cYK5uXlogEuFSBl7bhKysqew+l+/UFrTdo7XSqfqk6H20yAA=="
  },
  "cases": [
   {
-   "key": "LOC-3TX9-WD0D-EXPS-EWTY",
+   "key": "LOC-8NES-WK4A-D8E9-FF46",
    "machine": "NB7T-1PPW-NGGP-7WTG",
    "expires": 0,
    "plan": "Illimit\u00e9e",
-   "display": "LOC-3TX9-WD0D-EXPS-EWTY"
+   "display": "LOC-8NES-WK4A-D8E9-FF46"
   },
   {
-   "key": "LOC-H935-T62S-KD59-B84V",
+   "key": "LOC-R9TN-VP5F-V9GS-SFNJ",
    "machine": "Y20W-591W-X24H-TRKB",
-   "expires": 1800267153,
+   "expires": 1800794331,
    "plan": "30 jours",
-   "display": "LOC-H935-T62S-KD59-B84V"
+   "display": "LOC-R9TN-VP5F-V9GS-SFNJ"
   },
   {
-   "key": "LOC-SVBY-RY6X-64PV-D1AX",
+   "key": "LOC-KHZK-W9W6-NQBC-3B3V",
    "machine": "8DMP-550E-7E9W-ZFPC",
-   "expires": 1797671553,
+   "expires": 1798198731,
    "plan": "30 jours",
-   "display": "LOC-SVBY-RY6X-64PV-D1AX"
+   "display": "LOC-KHZK-W9W6-NQBC-3B3V"
   }
  ],
- "unknownKey": "LOC-VR9H-CVJX-Y1EC-G3M2"
+ "unknownKey": "LOC-B36G-1A96-4SGN-S5M6",
+ "shared": {
+  "key": "LOC-NZZ3-JPZR-540V-ZKV3",
+  "machines": [
+   "BFGH-H2VJ-X019-N7J6",
+   "DF0W-GBMJ-TAS0-0K7C"
+  ]
+ }
 }

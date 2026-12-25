@@ -1,5 +1,5 @@
-// LOC CHANGER — passerelle web : version signée, liens vers l'app, vérification de licence, diagnostic.
-import { checkLicence, verifyManifest, verifyRegistry, LicenceError } from "./licence.js";
+// LOC CHANGER — passerelle web : version signée, liens vers l'app, diagnostic.
+import { verifyManifest, verifyRegistry } from "./licence.js";
 
 const $ = (s) => document.querySelector(s);
 const state = { manifest: null, manifestError: null, registry: null, registryError: null };
@@ -109,31 +109,6 @@ async function registry() {
   state.registry = await get("data/licences.json", "json");
   return state.registry;
 }
-
-$("#licForm").addEventListener("submit", async (ev) => {
-  ev.preventDefault();
-  const btn = $("#licBtn"), out = $("#licResult");
-  btn.disabled = true; btn.textContent = "Vérification…";
-  try {
-    let reg;
-    try { reg = await registry(); }
-    catch { throw new LicenceError("network", "Registre des licences injoignable.", "Vérifiez la connexion Internet puis réessayez."); }
-    const r = await checkLicence($("#licKey").value, $("#licCode").value, reg);
-    out.className = "result ok";
-    out.innerHTML = `<h4>Licence valide pour cet iPhone</h4><dl>
-      <dt>Clé</dt><dd></dd><dt>Code iPhone</dt><dd></dd><dt>Formule</dt><dd></dd><dt>Fin</dt><dd></dd></dl>`;
-    const dd = out.querySelectorAll("dd");
-    dd[0].textContent = r.key; dd[1].textContent = r.machineCode; dd[2].textContent = r.plan;
-    dd[3].textContent = r.expires ? r.expires.toLocaleString("fr-FR", { dateStyle: "long", timeStyle: "short" }) : "Aucune (illimitée)";
-  } catch (e) {
-    out.className = "result bad";
-    out.innerHTML = "<h4></h4><p></p>";
-    out.querySelector("h4").textContent = e instanceof LicenceError ? e.message : "Vérification impossible.";
-    out.querySelector("p").textContent = e instanceof LicenceError ? e.hint : "";
-  } finally {
-    out.hidden = false; btn.disabled = false; btn.textContent = "Vérifier";
-  }
-});
 
 // ---------------------------------------------------------------- diagnostic
 

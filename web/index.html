@@ -25,7 +25,7 @@
       <span><b>LOC CHANGER</b><small>Created by Asko</small></span>
     </a>
     <nav class="tabs" aria-label="Sections">
-      <a href="tuto.html">Tuto illustré</a><a href="#maj">Mises à jour</a><a href="#licence">Licence</a><a href="#guide">Guide</a><a href="#diag">Aide</a>
+      <a href="tuto.html">Tuto illustré</a><a href="#maj">Mises à jour</a><a href="#guide">Guide</a><a href="#diag">Aide</a>
     </nav>
   </header>
 
@@ -52,7 +52,7 @@
     <section class="card reveal" id="maj">
       <h2><span class="ico">↻</span>Mises à jour</h2>
       <p>L'app vérifie seule la dernière version signée par l'auteur et l'annonce sur son accueil. La nouvelle version
-        s'installe <b>depuis LOC CHANGER sur le PC</b> (rubrique iPhone) : licence, jumelage et réglages sont conservés.
+        s'installe <b>depuis LOC CHANGER sur le PC</b> (étape 3) : licence, jumelage et réglages sont conservés.
         Avec un Apple ID gratuit, Apple limite chaque installation à <b>7 jours</b> : réinstallez depuis le PC avant
         l'échéance (l'app affiche la date). Entre deux, le PC peut rester éteint.</p>
       <div class="notes" id="notes" hidden></div>
@@ -73,22 +73,6 @@
       </details>
     </section>
 
-    <!-- LICENCE -->
-    <section class="card reveal" id="licence">
-      <h2><span class="ico">✓</span>Vérifier une licence</h2>
-      <p>La vérification se fait <b>dans ce navigateur</b>, avec le registre signé par l'auteur : rien n'est envoyé.</p>
-      <form id="licForm" autocomplete="off" novalidate>
-        <label>Clé de licence
-          <input id="licKey" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="LOC-XXXX-XXXX-XXXX-XXXX" maxlength="40">
-        </label>
-        <label>Code iPhone <small>(app › Réglages › Code iPhone)</small>
-          <input id="licCode" inputmode="text" autocapitalize="characters" spellcheck="false" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="30">
-        </label>
-        <button class="btn primary" type="submit" id="licBtn">Vérifier</button>
-      </form>
-      <div class="result" id="licResult" hidden></div>
-    </section>
-
     <!-- GUIDE -->
     <section class="card reveal" id="guide">
       <h2><span class="ico">1</span>Première installation</h2>
@@ -96,17 +80,13 @@
         bouton Safari : l'installation et les nouvelles versions passent par un ordinateur (environ 5 minutes).
         L'utilisation au quotidien se fait ensuite depuis l'iPhone seul, PC éteint.</p>
       <ol class="steps">
-        <li>Sur le PC, installez <b>LOC CHANGER pour Windows</b> et ouvrez la rubrique <b>iPhone</b>.
+        <li>Sur le PC, installez <b>LOC CHANGER pour Windows</b>.
           <a href="https://github.com/bizarrement/brelkin-41/releases/latest" rel="noopener">Télécharger</a></li>
-        <li>Branchez l'iPhone, déverrouillez-le, touchez <b>« Se fier »</b>.</li>
-        <li>Étape 1 : <b>mode développeur</b> (l'iPhone redémarre ; confirmez « Activer »).</li>
-        <li>Étape 2 : <b>Installer</b> avec votre Apple ID (saisi dans LOC CHANGER, envoyé seulement à Apple), puis sur
-          l'iPhone : Réglages › Général › VPN et gestion de l'appareil › votre Apple ID › <b>Faire confiance</b>.</li>
-        <li>Étape 3 : <b>Appairage</b> (copié dans l'app de l'iPhone).</li>
-        <li>Étape 4 : installez <b>WireGuard</b> (App Store) et scannez le QR code.</li>
-        <li>Ouvrez LOC CHANGER, activez votre licence. C'est fini : la position se change depuis l'iPhone seul.</li>
+        <li>Collez votre clé. Pas de clé ? <a href="https://t.me/LocChangerBot" rel="noopener">Bot Telegram @LocChangerBot</a></li>
+        <li>Suivez les <b>7 étapes</b> affichées : l'app PC montre où toucher sur l'iPhone.</li>
+        <li>Dans l'app iPhone, collez <b>la même clé</b>. La position se change ensuite depuis l'iPhone seul.</li>
       </ol>
-      <p class="fine">À refaire seulement après une réinitialisation de l'iPhone ou un changement d'Apple ID.</p>
+      <p class="fine">Une clé se verrouille sur un seul PC et un seul iPhone.</p>
     </section>
 
     <!-- DIAGNOSTIC -->
@@ -114,18 +94,18 @@
       <h2><span class="ico">?</span>Diagnostic et aide</h2>
       <ul class="checks" id="checks"></ul>
       <details class="acc"><summary>« Impossible de vérifier l'app » / l'app ne s'ouvre plus</summary>
-        <p>La signature de 7 jours a expiré. Si l'app ne s'ouvre plus du tout, réinstallez-la depuis le PC (étape 2).
+        <p>La signature de 7 jours a expiré. Si l'app ne s'ouvre plus du tout, réinstallez-la depuis le PC (étape 3 de l'app PC).
           Réinstallez avant l'échéance de 7 jours (date affichée dans l'app).</p></details>
       <details class="acc"><summary>« Le tunnel 10.7.0.1 ne répond pas »</summary>
         <p>Ouvrez WireGuard et activez le tunnel LOC-CHANGER, puis l'app LOC CHANGER (elle doit être ouverte au moins une
-          fois). App › 4G/5G › « Tester le tunnel » indique où ça bloque.</p></details>
+          fois). App › Réglages › Connexion à l'iPhone › « Tester la connexion » indique où ça bloque.</p></details>
       <details class="acc"><summary>« Nombre maximal de certificats »</summary>
         <p>Dans l'app › Mise à jour, cochez « Remplacer l'ancien certificat », puis recommencez.</p></details>
       <details class="acc"><summary>« Limite d'identifiants d'app »</summary>
         <p>Apple autorise 10 nouveaux identifiants d'app par semaine avec un Apple ID gratuit. Attendez quelques jours ;
           réinstaller LOC CHANGER réutilise le même identifiant.</p></details>
       <details class="acc"><summary>« Fichier d'appairage absent »</summary>
-        <p>Refaites l'étape 3 de la rubrique iPhone sur le PC (l'iPhone a été réinitialisé ou l'app réinstallée à neuf).</p></details>
+        <p>Sur le PC, refaites l'étape « Relier l'app » (l'iPhone a été réinitialisé ou l'app réinstallée à neuf).</p></details>
       <details class="acc"><summary>Code de vérification Apple</summary>
         <p>Il s'affiche sur vos appareils Apple. L'app propose aussi l'envoi par SMS.</p></details>
     </section>
@@ -134,7 +114,9 @@
   <footer>
     <img src="logo.svg" alt="" width="22" height="22">
     <p><b>LOC CHANGER</b> · Created by Asko</p>
-    <p class="fine">Logiciel libre (GPL-3.0), basé sur GeoPort. Composants : idevice (MIT), boringtun (BSD-3).
+    <p><a href="https://www.instagram.com/fiscalisation" target="_blank" rel="noopener noreferrer">Instagram @fiscalisation</a> ·
+      <a href="https://www.tiktok.com/@lspenser" target="_blank" rel="noopener noreferrer">TikTok @lspenser</a></p>
+    <p class="fine">Logiciel PC libre (GPL-3.0). Composants : idevice (MIT), boringtun (BSD-3).
       Code source sur demande auprès du vendeur.</p>
   </footer>
 

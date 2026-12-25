@@ -86,11 +86,12 @@
 
       <div class="t-step">
         <div>
-          <h3><span class="k">1.1</span>Depuis le PC</h3>
+          <h3><span class="k">1.1</span>Brancher l'iPhone au PC</h3>
           <ol>
-            <li>Ouvrez <b>LOC CHANGER</b> sur le PC (Windows ou Mac) › rubrique <b>iPhone</b>.</li>
-            <li>Branchez l'iPhone avec le câble, déverrouillez-le, touchez <b>« Se fier »</b>.</li>
-            <li>Étape « Installer » : entrez votre Apple ID (uniquement sur votre PC), puis le code reçu.</li>
+            <li>Windows : installez <b>iTunes</b> ou <b>« Appareils Apple »</b> depuis le <b>Microsoft Store</b>, puis ouvrez-le une fois. Sans lui, le PC ne voit pas l'iPhone. Sur Mac, rien à installer.</li>
+            <li>Branchez l'iPhone avec son <b>câble</b> et déverrouillez-le.</li>
+            <li>Sur l'iPhone, touchez <b>« Se fier »</b> et tapez son code.</li>
+            <li>Sur le PC, ouvrez <b>LOC CHANGER</b> : il détecte l'iPhone tout seul.</li>
           </ol>
         </div>
         <div class="phone"><div class="scr">
@@ -105,7 +106,42 @@
 
       <div class="t-step">
         <div>
-          <h3><span class="k">1.2</span>Autoriser l'app</h3>
+          <h3><span class="k">1.2</span>Activer le mode développeur</h3>
+          <p>Sur le PC, <b>étape 2</b> : touchez <b>Activer</b>. Sur l'iPhone : Réglages › <b>Confidentialité et sécurité</b> › tout en bas › <b>Mode développeur</b> › activer, puis <b>Redémarrer</b>. Après le redémarrage, confirmez « Activer ».</p>
+          <div class="t-note">La ligne « Mode développeur » apparaît seulement après avoir touché « Activer » sur le PC.</div>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+          <div class="nav"><small>‹ Confidentialité</small>Mode développeur</div>
+          <div class="grp"><div class="row hl">Mode développeur<span class="sw"></span></div></div>
+          <div style="color:#8e8e93;padding:6px 14px;font-size:9px">Le mode développeur permet d'utiliser des outils de développement. L'iPhone redémarre pour l'activer.</div>
+        </div></div>
+      </div>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">1.3</span>Installer avec votre Apple ID</h3>
+          <ol>
+            <li>Sur le PC, <b>étape 3</b> : tapez l'adresse et le mot de passe de votre <b>Apple ID</b> (gratuit), le même que sur l'iPhone ou un autre.</li>
+            <li>Touchez <b>Installer sur l'iPhone</b>.</li>
+            <li>Apple envoie un <b>code à 6 chiffres</b> sur vos appareils ou par SMS : tapez-le sur le PC.</li>
+            <li>Laissez le câble branché jusqu'à la fin.</li>
+          </ol>
+          <div class="t-note">Le mot de passe est envoyé uniquement à Apple. Ne le donnez à personne, même pas à l'assistance.</div>
+        </div>
+        <div class="phone"><div class="scr">
+          <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
+          <div style="margin:auto 14px;text-align:center">
+            <div style="font-size:14px;font-weight:700;margin-bottom:6px">Code de vérification Apple</div>
+            <div style="color:#8e8e93;margin-bottom:8px">À taper dans LOC CHANGER, sur le PC.</div>
+            <div class="pin hl" style="color:#fff;padding:8px 0">204 718</div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="t-step">
+        <div>
+          <h3><span class="k">1.4</span>Autoriser l'app</h3>
           <p>Réglages › <b>Général</b> › <b>VPN et gestion de l'appareil</b> › votre Apple ID › <b>Faire confiance</b>.</p>
         </div>
         <div class="phone"><div class="scr">
@@ -117,18 +153,11 @@
         </div></div>
       </div>
 
-      <div class="t-step">
+      <div class="t-step" style="grid-template-columns:1fr">
         <div>
-          <h3><span class="k">1.3</span>Activer le mode développeur</h3>
-          <p>Réglages › <b>Confidentialité et sécurité</b> › tout en bas › <b>Mode développeur</b> › activer, puis <b>Redémarrer</b>. Après le redémarrage, confirmez « Activer ».</p>
-          <div class="t-note">La ligne « Mode développeur » n'apparaît qu'une fois l'app installée par le PC.</div>
+          <h3><span class="k">1.5</span>Relier l'app</h3>
+          <p>Sur le PC, <b>étape 5</b> : touchez <b>Relier l'app</b>, puis débranchez. L'étape 3 de ce tuto devient inutile.</p>
         </div>
-        <div class="phone"><div class="scr">
-          <div class="sb"><span>9:41</span><span>●●● 100%</span></div>
-          <div class="nav"><small>‹ Confidentialité</small>Mode développeur</div>
-          <div class="grp"><div class="row hl">Mode développeur<span class="sw"></span></div></div>
-          <div style="color:#8e8e93;padding:6px 14px;font-size:9px">Le mode développeur permet d'utiliser des outils de développement. L'iPhone redémarre pour l'activer.</div>
-        </div></div>
       </div>
     </section>
 
@@ -140,7 +169,7 @@
         <div>
           <ol>
             <li>Installez <b>WireGuard</b> depuis l'App Store (gratuit).</li>
-            <li>LOC CHANGER › onglet <b>4G/5G</b> › carte « Tunnel WireGuard » › <b>Profil</b> › ouvrir avec <b>WireGuard</b> › Autoriser.</li>
+            <li>LOC CHANGER › <b>Réglages</b> › <b>Connexion à l'iPhone</b> › carte « Tunnel WireGuard » › <b>Profil</b> › ouvrir avec <b>WireGuard</b> › Autoriser.</li>
             <li>Dans WireGuard, activez <b>LOC-CHANGER</b>. Dans le profil, « Activation à la demande » : cochez <b>Wi-Fi</b> et <b>Cellulaire</b>.</li>
           </ol>
           <div class="t-note t-ok">Dans LOC CHANGER, la carte « Tunnel WireGuard » passe au vert : « Actif ».</div>
@@ -163,12 +192,12 @@
     <!-- 3. APPAIRAGE SANS PC -->
     <section class="t-part" id="appairer">
       <h2><span class="n">3</span>Appairer sur l'iPhone, sans PC</h2>
-      <p class="lead">Une seule fois, en <b>Wi-Fi</b>. iOS 27 ou plus récent.</p>
+      <p class="lead">Seulement si l'appairage n'a pas été envoyé par le PC (étape 1.5). Une seule fois, en <b>Wi-Fi</b>. iOS 27 ou plus récent.</p>
 
       <div class="t-step">
         <div>
           <h3><span class="k">3.1</span>Démarrer dans LOC CHANGER</h3>
-          <p>Onglet <b>4G/5G</b> › carte « Gestion du jumelage » › <b>Appairer sur l'iPhone (sans PC)</b> › <b>Démarrer</b>.</p>
+          <p><b>Réglages</b> › <b>Connexion à l'iPhone</b> › carte « Gestion du jumelage » › <b>Appairer sur l'iPhone (sans PC)</b> › <b>Démarrer</b>.</p>
           <p>L'app affiche « En attente » et une petite <b>fenêtre flottante</b> : laissez-la, elle garde l'app active.</p>
         </div>
         <div class="phone"><div class="scr app">
@@ -223,7 +252,7 @@
       <div class="t-step">
         <div>
           <ol>
-            <li>Onglet <b>4G/5G</b> › <b>Tester la connexion</b> : tous les voyants passent au vert.</li>
+            <li><b>Réglages</b> › <b>Connexion à l'iPhone</b> › <b>Tester la connexion</b> : tous les voyants passent au vert.</li>
             <li><b>Connecter</b>. La première fois, touchez <b>« Monter l'image développeur »</b> si demandé (Internet nécessaire).</li>
             <li>Onglet <b>Carte</b> : cherchez un lieu ou touchez la carte, puis <b>Téléporter</b>.</li>
           </ol>
@@ -231,14 +260,14 @@
         </div>
         <div class="phone"><div class="scr app">
           <div class="sb"><span>9:41</span><span>●●● Wi-Fi</span></div>
-          <div class="nav">4G / 5G</div>
+          <div class="nav"><small>‹ Réglages</small>Connexion à l'iPhone</div>
           <div class="card">
             <p><span class="dot"></span>Tunnel démarré</p><p><span class="dot"></span>Tunnel connecté</p><p><span class="dot"></span>Échanges de données</p>
             <p><span class="dot"></span>Service de l'iPhone accessible</p><p><span class="dot"></span>Session établie</p><p><span class="dot"></span>Localisation opérationnelle</p>
             <div class="btn">Tester la connexion</div>
           </div>
           <div class="card"><b>Connexion à l'iPhone</b><div class="btn red">Connecter</div></div>
-          <div class="tabbar"><span>Accueil</span><span>Carte</span><span class="on">4G/5G</span><span>Réglages</span></div>
+          <div class="tabbar"><span>Accueil</span><span>Carte</span><span class="on">Réglages</span></div>
         </div></div>
       </div>
     </section>
@@ -246,7 +275,7 @@
     <!-- 5. 4G/5G -->
     <section class="t-part" id="4g">
       <h2><span class="n">5</span>Dehors, en 4G/5G</h2>
-      <p class="lead">En 4G/5G, iOS empêche WireGuard de joindre l'app : il faut passer <b>une fois par le mode avion</b> (même méthode que GeoPort). LOC CHANGER le détecte et affiche la marche à suivre dès que vous touchez <b>Connecter</b>.</p>
+      <p class="lead">En 4G/5G, iOS empêche WireGuard de joindre l'app : <b>connectez-vous d'abord en Wi-Fi</b> (chez vous, ou le partage de connexion d'un autre téléphone), puis sortez : la connexion reste active. Sans Wi-Fi, essayez le mode avion ci-dessous. Il ne marche pas sur tous les iPhone, notamment avec iOS 27.</p>
       <div class="t-step">
         <div>
           <ol>
@@ -255,7 +284,7 @@
             <li>LOC CHANGER se connecte <b>tout seul</b> et affiche « Connecté en mode avion ».</li>
             <li>Désactivez le mode avion : <b>la position et la 4G/5G restent actives</b>. Téléportez-vous depuis la Carte.</li>
           </ol>
-          <div class="t-note">Déjà connecté en Wi-Fi avant de sortir ? La connexion peut continuer en 4G/5G. Si elle se coupe hors Wi-Fi, LOC CHANGER affiche la marche à suivre : refaites simplement le mode avion.</div>
+          <div class="t-note">Déjà connecté en Wi-Fi avant de sortir ? La connexion peut continuer en 4G/5G. Si elle se coupe hors Wi-Fi, LOC CHANGER affiche la marche à suivre : repassez en Wi-Fi un instant.</div>
         </div>
         <div class="phone"><div class="scr" style="background:linear-gradient(#1a1a1d,#0b0b0c)">
           <div class="sb"><span>9:41</span><span>✈ VPN</span></div>
@@ -272,10 +301,12 @@
       <h2><span class="n">?</span>Problèmes fréquents</h2>
       <div class="t-step" style="grid-template-columns:1fr">
         <div>
+          <h3>Le PC ne voit pas l'iPhone</h3>
+          <p>Ouvrez iTunes ou « Appareils Apple », changez de câble ou de prise USB, déverrouillez l'iPhone et touchez « Se fier ».</p>
           <h3>« Tunnel WireGuard inactif » ou voyants gris</h3>
           <p>Ouvrez WireGuard et activez LOC-CHANGER, puis « Tester la connexion ».</p>
           <h3>« refuse la connexion : sans Wi-Fi… mode avion »</h3>
-          <p>Vous êtes en 4G/5G : suivez l'étape 5 (mode avion).</p>
+          <p>Vous êtes en 4G/5G : connectez-vous en Wi-Fi un instant, ou suivez l'étape 5 (mode avion).</p>
           <h3>« L'iPhone ne reconnaît pas cet appairage »</h3>
           <p>Refaites l'étape 3 (Appairer sur l'iPhone), en Wi-Fi.</p>
           <h3>« Image développeur absente »</h3>
@@ -287,5 +318,11 @@
       </div>
     </section>
   </main>
+
+  <footer>
+    <p><b>LOC CHANGER</b> · Created by Asko</p>
+    <p><a href="https://www.instagram.com/fiscalisation" target="_blank" rel="noopener noreferrer">Instagram @fiscalisation</a> ·
+      <a href="https://www.tiktok.com/@lspenser" target="_blank" rel="noopener noreferrer">TikTok @lspenser</a></p>
+  </footer>
 </body>
 </html>

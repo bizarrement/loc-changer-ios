@@ -6,34 +6,12 @@ import { readFileSync, existsSync } from "node:fs";
 import * as L from "../licence.js";
 
 const V = JSON.parse(readFileSync(new URL("./vectors.json", import.meta.url)));
-const opts = { keys: [V.publicKey] };
 
-test("licences valides, recopie approximative acceptée", async () => {
-  const [a, b] = V.cases;
-  const r = await L.checkLicence(a.key, a.machine, V.registry, opts);
-  assert.equal(r.key, a.display); assert.equal(r.plan, "Illimitée"); assert.equal(r.expires, null);
-  const sloppy = b.key.toLowerCase().replace(/0/g, "o").replace(/1/g, "l");
-  const r2 = await L.checkLicence("  " + sloppy + " ", b.machine.replace(/-/g, " "), V.registry, opts);
-  assert.equal(r2.plan, b.plan); assert.equal(r2.machineCode, b.machine);
-});
-
-test("refus : expirée, autre iPhone, inconnue, mal recopiée", async () => {
-  const [a, b, c] = V.cases;
-  await assert.rejects(L.checkLicence(c.key, c.machine, V.registry, opts), { code: "expired" });
-  await assert.rejects(L.checkLicence(a.key, b.machine, V.registry, opts), { code: "wrong_machine" });
-  await assert.rejects(L.checkLicence(V.unknownKey, a.machine, V.registry, opts), { code: "unknown_key" });
-  const typo = a.key.slice(0, -1) + (a.key.at(-1) === "A" ? "B" : "A");
-  await assert.rejects(L.checkLicence(typo, a.machine, V.registry, opts), { code: "invalid_key" });
-  await assert.rejects(L.checkLicence(a.key, "ABC", V.registry, opts), { code: "invalid_machine" });
-});
-
-test("registre falsifié ou signé par une autre clé refusé", async () => {
-  const [a] = V.cases;
+test("registre authentique accepté, falsifié ou signé par une autre clé refusé", async () => {
+  assert.ok(Array.isArray((await L.verifyRegistry(V.registry, [V.publicKey])).entries));
   const forged = structuredClone(V.registry); forged.entries[0].e = 1;
-  await assert.rejects(L.checkLicence(a.key, a.machine, forged, opts), { code: "invalid_registry" });
-  await assert.rejects(L.checkLicence(a.key, a.machine, V.registry), { code: "invalid_registry" }); // vraies clés
-  const entry = structuredClone(V.registry.entries[0]); entry.s += 1;
-  await assert.rejects(L.parseEntry(entry, [V.publicKey]), { code: "invalid_registry" });
+  await assert.rejects(L.verifyRegistry(forged, [V.publicKey]), { code: "invalid_registry" });
+  await assert.rejects(L.verifyRegistry(V.registry), { code: "invalid_registry" }); // vraies clés
 });
 
 test("JSON canonique identique à Python (accents, guillemets, retours)", () => {

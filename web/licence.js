@@ -1,6 +1,6 @@
-// LOC CHANGER — vérification des licences dans le navigateur.
+// LOC CHANGER — vérification des signatures dans le navigateur (registre des licences, fiche de version).
 // Copie exacte du format de locchanger/licensing.py (Windows) et Licensing/LicenseFormat.swift (iOS) :
-// mêmes clés publiques, même registre signé (Ed25519), même code iPhone. Aucune clé privée ici.
+// mêmes clés publiques, même registre signé (Ed25519). Aucune clé privée ici.
 
 export const LICENCE_KEYS = [
   "HUH67cgJ3lH3EQ4rHUxNrdJq+GhXPL+965mkwREiz38=", // clé principale
@@ -11,12 +11,8 @@ export const UPDATE_KEYS = [
   "oBMk31QJQndnKg0pdfQHyS+IqBKqkgKmPYBUgMPRm1s=", // clé de secours
 ];
 
-const ALPHABET = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
-const KEY_CHARS = 16;
 const enc = new TextEncoder();
-const ENTRY_DOMAIN = concat(enc.encode("LOC-CHANGER-LICENSE-ENTRY-v1"), new Uint8Array([0]));
 const FILE_DOMAIN = concat(enc.encode("LOC-CHANGER-LICENSE-REGISTRY-v1"), new Uint8Array([0]));
-const PLANS = { 1: "7 jours", 2: "30 jours", 3: "1 an" };
 
 export class LicenceError extends Error {
   constructor(code, message, hint = "") {
@@ -47,47 +43,6 @@ export const toHex = (bytes) => Array.from(bytes, (b) => b.toString(16).padStart
 
 export async function sha256(bytes) {
   return new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
-}
-
-export function base32(bytes) {
-  let out = "", acc = 0, bits = 0;
-  for (const b of bytes) {
-    acc = (acc << 8) | b; bits += 8;
-    while (bits >= 5) { bits -= 5; out += ALPHABET[(acc >> bits) & 31]; }
-    acc &= (1 << bits) - 1;
-  }
-  if (bits > 0) out += ALPHABET[(acc << (5 - bits)) & 31];
-  return out;
-}
-
-export function group(text, size) {
-  return text.match(new RegExp(`.{1,${size}}`, "g"))?.join("-") ?? "";
-}
-
-/** Majuscules, sans espaces ni tirets ; O→0 et I/L→1 (recopie à la main). */
-export function normalize(text) {
-  return String(text).toUpperCase().replace(/[^A-Z0-9]/g, "").replace(/O/g, "0").replace(/[IL]/g, "1");
-}
-
-export async function keyBody(text) {
-  let clean = normalize(text);
-  if (clean.length === KEY_CHARS + 3 && clean.startsWith("10C")) clean = clean.slice(3);
-  if (clean.length !== KEY_CHARS || [...clean].some((c) => !ALPHABET.includes(c))) {
-    throw new LicenceError("invalid_key", "Clé invalide.", "Une clé ressemble à LOC-XXXX-XXXX-XXXX-XXXX.");
-  }
-  const check = ALPHABET[(await sha256(enc.encode("loc-changer-check:" + clean.slice(0, -1))))[0] >> 3];
-  if (check !== clean.at(-1)) {
-    throw new LicenceError("invalid_key", "Clé mal recopiée.", "Un caractère ne correspond pas : recopiez-la depuis le message reçu.");
-  }
-  return clean;
-}
-
-export async function keyHash(text) {
-  return (await sha256(enc.encode("loc-changer-key-v1:" + (await keyBody(text))))).slice(0, 16);
-}
-
-export async function displayKey(text) {
-  return "LOC-" + group(await keyBody(text), 4);
 }
 
 /** json.dumps(obj, sort_keys=True, separators=(",", ":"), ensure_ascii=True) de Python, octet pour octet. */
@@ -150,53 +105,6 @@ export async function verifyRegistry(registry, keys = LICENCE_KEYS) {
   catch (e) { if (e.code === "unsupported") throw e; throw bad; }
   if (!ok || body.format !== 1 || !Array.isArray(body.entries)) throw bad;
   return body;
-}
-
-function u32(n) { const b = new Uint8Array(4); new DataView(b.buffer).setUint32(0, n); return b; }
-
-export async function parseEntry(d, keys = LICENCE_KEYS) {
-  const bad = new LicenceError("invalid_registry", "Licence non reconnue (signature invalide).");
-  const h = fromHex(d?.h), m = fromHex(d?.m);
-  const ints = [d?.s, d?.i, d?.e].every((v) => Number.isInteger(v) && v >= 0 && v <= 0xffffffff);
-  if (!h || h.length !== 16 || !m || m.length !== 10 || !ints || !Number.isInteger(d.p) || d.p < 0 || d.p > 255 || typeof d.sig !== "string") throw bad;
-  const packed = concat(new Uint8Array([1]), h, m, u32(d.s), u32(d.i), u32(d.e), new Uint8Array([d.p]));
-  if (!(await verifyEd25519(fromBase64(d.sig), concat(ENTRY_DOMAIN, packed), keys))) throw bad;
-  return { keyHash: h, machine: m, serial: d.s, issued: d.i, expires: d.e, plan: d.p };
-}
-
-export function planLabel(e) {
-  if (e.expires === 0) return "Illimitée";
-  if (PLANS[e.plan]) return PLANS[e.plan];
-  const s = e.expires - e.issued;
-  return s >= 86400 ? `${Math.round(s / 86400)} jours` : `${Math.max(1, Math.round(s / 60))} minutes`;
-}
-
-/**
- * Vérifie une clé pour un code iPhone dans le registre signé.
- * Renvoie { key, plan, expires (Date|null), serial, machineCode } ou lève LicenceError.
- * Une clé désactivée par le vendeur n'est plus dans le registre : elle est refusée.
- */
-export async function checkLicence(keyText, machineCodeText, registry, { keys = LICENCE_KEYS, now = Date.now() } = {}) {
-  const hash = toHex(await keyHash(keyText));
-  const code = normalize(machineCodeText);
-  if (code.length !== 16 || [...code].some((c) => !ALPHABET.includes(c))) {
-    throw new LicenceError("invalid_machine", "Code iPhone invalide.", "Il est affiché dans l'app : Réglages › Code iPhone (XXXX-XXXX-XXXX-XXXX).");
-  }
-  const body = await verifyRegistry(registry, keys);
-  const raw = body.entries.find((x) => x && x.h === hash);
-  if (!raw) throw new LicenceError("unknown_key", "Clé inconnue ou désactivée.", "Vérifiez-la, ou demandez une nouvelle clé au vendeur.");
-  const e = await parseEntry(raw, keys);
-  if (base32(e.machine) !== code) {
-    throw new LicenceError("wrong_machine", "Cette clé a été créée pour un autre appareil.", "Envoyez votre code iPhone au vendeur pour obtenir la bonne clé.");
-  }
-  if (e.expires !== 0 && now / 1000 >= e.expires) throw new LicenceError("expired", "Cette clé a expiré.", "Demandez une nouvelle clé au vendeur.");
-  return {
-    key: await displayKey(keyText),
-    plan: planLabel(e),
-    expires: e.expires === 0 ? null : new Date(e.expires * 1000),
-    serial: e.serial,
-    machineCode: group(base32(e.machine), 4),
-  };
 }
 
 // ---------------------------------------------------------------- fiche de version iPhone

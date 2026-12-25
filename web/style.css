@@ -125,6 +125,7 @@ input:focus { border-color: rgba(229,56,59,.6); box-shadow: 0 0 0 4px rgba(229,5
 
 footer { position: relative; z-index: 1; text-align: center; padding: 10px 20px 40px; color: var(--t2); }
 footer p { margin: 4px 0; }
+footer a { color: inherit; }
 
 /* Feuille de choix */
 .sheet-wrap { position: fixed; inset: 0; z-index: 20; display: grid; align-items: end; }
