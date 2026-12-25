@@ -7,9 +7,9 @@ on:
       ipa_url:
         description: "URL directe de l'IPA source (ou laisser vide pour latest/LocChanger-unsigned.ipa)"
         required: false
-  # Planifié : re-signe chaque lundi (rotation de cert, nouvelle version)
+  # Planifié : vérifie nouvelle version toutes les 6h et re-signe
   schedule:
-    - cron: "0 6 * * 1"
+    - cron: "0 */6 * * *"
   # Push d'un nouvel IPA source
   push:
     paths:
@@ -25,7 +25,57 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check for new release from lc-ios-code
+        id: check-release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Récupérer la dernière release de lc-ios-code
+          RELEASE=$(gh release view --repo bizarrement/lc-ios-code --json tagName,assets -q '.' 2>/dev/null || echo '{}')
+          TAG=$(echo "$RELEASE" | python3 -c "import sys,json; print(json.load(sys.stdin).get('tagName',''))" 2>/dev/null || true)
+
+          if [ -z "$TAG" ]; then
+            echo "Pas de release trouvée ou repo inaccessible"
+            echo "new_version=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Version actuelle dans manifest.plist
+          CURRENT=$(grep -oP '(?<=<string>)[0-9]+\.[0-9]+\.[0-9]+(?=</string>)' manifest.plist | head -1 || echo "0.0.0")
+          REMOTE_VER=$(echo "$TAG" | grep -oP '[0-9]+\.[0-9]+\.[0-9]+' || echo "0.0.0")
+
+          echo "Version locale: $CURRENT"
+          echo "Version release: $REMOTE_VER"
+
+          if [ "$CURRENT" = "$REMOTE_VER" ] && [ "${{ github.event_name }}" = "schedule" ]; then
+            echo "Même version, skip (cron uniquement)"
+            echo "new_version=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Télécharger le nouvel IPA depuis la release
+          IPA_URL=$(echo "$RELEASE" | python3 -c "
+          import sys, json
+          assets = json.load(sys.stdin).get('assets', [])
+          for a in assets:
+            if a['name'].endswith('.ipa'):
+              print(a['url'])
+              break
+          " 2>/dev/null || true)
+
+          if [ -n "$IPA_URL" ]; then
+            echo "Téléchargement du nouvel IPA..."
+            gh release download "$TAG" --repo bizarrement/lc-ios-code --pattern "*.ipa" --dir /tmp/new-ipa --clobber
+            NEW_IPA=$(find /tmp/new-ipa -name "*.ipa" | head -1)
+            if [ -n "$NEW_IPA" ]; then
+              cp -f "$NEW_IPA" latest/LocChanger-unsigned.ipa
+              echo "IPA mise à jour: $TAG"
+            fi
+          fi
+          echo "new_version=true" >> "$GITHUB_OUTPUT"
+
       - name: Install zsign
+        if: steps.check-release.outputs.new_version != 'false'
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y -qq libssl-dev libzip-dev
@@ -35,20 +85,23 @@ jobs:
           sudo mv /tmp/zsign/bin/zsign /usr/local/bin/
 
       - name: Decode secrets
+        if: steps.check-release.outputs.new_version != 'false'
         run: |
           echo "${{ secrets.P12_BASE64 }}" | base64 -d > cert.p12
           echo "${{ secrets.PROVISION_BASE64 }}" | base64 -d > profile.mobileprovision
 
       - name: Download IPA source (if URL provided)
-        if: github.event.inputs.ipa_url != ''
+        if: steps.check-release.outputs.new_version != 'false' && github.event.inputs.ipa_url != ''
         run: curl -fSL -o latest/LocChanger-unsigned.ipa "${{ github.event.inputs.ipa_url }}"
 
       - name: Check cert validity
+        if: steps.check-release.outputs.new_version != 'false'
         run: |
           chmod +x check-cert.sh
           ./check-cert.sh cert.p12 "${{ secrets.P12_PASSWORD }}"
 
       - name: Sign IPA
+        if: steps.check-release.outputs.new_version != 'false'
         run: |
           chmod +x sign.sh
           ./sign.sh \
@@ -59,6 +112,7 @@ jobs:
             latest/LocChanger.ipa
 
       - name: Update manifest version
+        if: steps.check-release.outputs.new_version != 'false'
         run: |
           # Extraire la version du binaire signé
           mkdir -p /tmp/ipa-check
@@ -71,7 +125,7 @@ jobs:
           print(p.get('CFBundleShortVersionString','0.0.0'))
           ")
             echo "Version détectée: $VER"
-            sed -i "s|<string>0\.9\.4</string>|<string>$VER</string>|" manifest.plist
+            sed -i "s|<string>[0-9]\+\.[0-9]\+\.[0-9]\+</string>|<string>$VER</string>|" manifest.plist
             # Mettre à jour la version sur index.html aussi
             [ -f index.html ] && sed -i "s|v[0-9]\+\.[0-9]\+\.[0-9]\+|v$VER|" index.html || true
           fi
@@ -82,6 +136,7 @@ jobs:
         run: rm -f cert.p12 profile.mobileprovision
 
       - name: Commit & push
+        if: steps.check-release.outputs.new_version != 'false'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
